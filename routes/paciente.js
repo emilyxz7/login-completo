@@ -1,8 +1,11 @@
-const express = require('express');
+
+const express = require("express");
 const router = express.Router();
 
-const sanitizarDados = require("./middlewares/sanitizarDados");
-const validarCampos = require("./middlewares/validarCampos");
+const controller = require("../controllers/pacienteController");
+
+const sanitizarDados = require("../middlewares/sanitizarDados");
+const validarCampos = require("../middlewares/validarCampos");
 
 router.post(
     "/",
@@ -10,6 +13,8 @@ router.post(
     validarCampos,
     controller.cadastrarPaciente
 );
+
+module.exports = router;
 
         const paciente = req.body;
 
