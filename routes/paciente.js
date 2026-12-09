@@ -2,11 +2,14 @@
 const express = require("express");
 const router = express.Router();
 
+// Controller
 const controller = require("../controllers/pacienteController");
 
+// Middlewares
 const sanitizarDados = require("../middlewares/sanitizarDados");
 const validarCampos = require("../middlewares/validarCampos");
 
+// Rota de cadastro de paciente
 router.post(
     "/",
     sanitizarDados,
