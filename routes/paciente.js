@@ -7,7 +7,6 @@ const sanitizarDados = require("../middlewares/sanitizarDados");
 const validarCampos = require("../middlewares/validarCampos");
 const validarCpf = require("../middlewares/validarCpf");
 
-// Cadastro de paciente
 router.post(
     "/",
     sanitizarDados,
