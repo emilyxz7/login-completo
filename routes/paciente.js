@@ -1,29 +1,26 @@
+
 const express = require("express");
 const router = express.Router();
-
-// Controller
-const controller = require("../controllers/pacienteController");
 
 // Middlewares
 const sanitizarDados = require("../middlewares/sanitizarDados");
 const validarCampos = require("../middlewares/validarCampos");
+const validarCpf = require("../middlewares/validarCpf");
 
 // Cadastro de paciente
 router.post(
     "/",
     sanitizarDados,
     validarCampos,
-    controller.cadastrarPaciente
-);
-
-module.exports = router;
-
+    validarCpf,
+    (req, res) => {
         const paciente = req.body;
 
         console.log("Paciente recebido:", paciente);
 
-        res.json({
-            mensagem: "Paciente cadastrado com sucesso",
+        return res.status(201).json({
+            sucesso: true,
+            mensagem: "Paciente cadastrado com sucesso!",
             dados: paciente
         });
     }
