@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -9,7 +8,7 @@ const controller = require("../controllers/pacienteController");
 const sanitizarDados = require("../middlewares/sanitizarDados");
 const validarCampos = require("../middlewares/validarCampos");
 
-// Rota de cadastro de paciente
+// Cadastro de paciente
 router.post(
     "/",
     sanitizarDados,
