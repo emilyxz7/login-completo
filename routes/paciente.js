@@ -1,16 +1,15 @@
 const express = require('express');
 const router = express.Router();
 
-const validarCampos = require('../middlewares/validarCampos');
-const validarCpf = require('../middlewares/validarCpf');
-const sanitizarDados = require('../middlewares/sanitizarDados');
+const sanitizarDados = require("./middlewares/sanitizarDados");
+const validarCampos = require("./middlewares/validarCampos");
 
-router.post('/cadastro',
+router.post(
+    "/",
     sanitizarDados,
     validarCampos,
-    validarCpf,
-
-    (req, res) => {
+    controller.cadastrarPaciente
+);
 
         const paciente = req.body;
 
